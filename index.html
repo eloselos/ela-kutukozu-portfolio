@@ -1,855 +1,1557 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ela Kütüközü - Portfolio</title>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/x-icon" href="favicon.ico">
-
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-            scroll-padding-top: 80px;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.6;
-            color: #1e293b;
-            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 50%, #f8fafc 100%);
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            z-index: 1000;
-            transition: all 0.3s ease;
-            padding: 1rem 0;
-        }
-
-        nav.scrolled {
-            background: rgba(255, 255, 255, 0.8);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(148, 163, 184, 0.1);
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .nav-container {
-            max-width: 1280px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: 700;
-            letter-spacing: -0.025em;
-            background: linear-gradient(135deg, #1e293b 0%, #475569 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #475569;
-            font-weight: 500;
-            font-size: 0.875rem;
-            letter-spacing: 0.05em;
-            transition: color 0.2s ease;
-        }
-
-        .nav-links a:hover {
-            color: #1e293b;
-        }
-
-        .mobile-menu-btn {
-            display: none;
-            background: none;
-            border: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 0.5rem;
-            border-radius: 0.5rem;
-            transition: background-color 0.2s ease;
-        }
-
-        .mobile-menu-btn:hover {
-            background-color: #f1f5f9;
-        }
-
-        .mobile-menu {
-            display: none;
-            padding: 1rem 0;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .mobile-menu.active {
-            display: block;
-        }
-
-        .mobile-menu a {
-            display: block;
-            padding: 0.75rem 0;
-            color: #475569;
-            text-decoration: none;
-            font-weight: 500;
-            transition: color 0.2s ease;
-        }
-
-        .mobile-menu a:hover {
-            color: #1e293b;
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 2rem;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(135deg, rgba(59, 130, 246, 0.03) 0%, transparent 50%, rgba(147, 51, 234, 0.03) 100%);
-        }
-
-        .hero-container {
-            max-width: 1024px;
-            margin: 0 auto;
-            text-align: center;
-            position: relative;
-            z-index: 10;
-        }
-
-        .hero-text h1 {
-            font-size: clamp(4rem, 8vw, 8rem);
-            font-weight: 300;
-            line-height: 1.1;
-            margin-bottom: 2rem;
-            letter-spacing: -0.025em;
-            color: #1e293b;
-        }
-
-        .hero-text h1 .gradient-text {
-            background: linear-gradient(135deg, #1e293b 0%, #475569 50%, #1e293b 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-        }
-
-        .hero-subtitle {
-            font-size: 1.25rem;
-            font-weight: 300;
-            color: #64748b;
-            margin-bottom: 0.5rem;
-            letter-spacing: 0.1em;
-        }
-
-        .hero-buttons {
-            display: flex;
-            gap: 1rem;
-            margin-top: 3rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem 2rem;
-            text-decoration: none;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            transition: all 0.3s ease;
-            border-radius: 0.5rem;
-            font-size: 0.875rem;
-            min-width: 160px;
-        }
-
-        .btn-primary {
-            background: #1e293b;
-            color: white;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .btn-primary:hover {
-            background: #334155;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-            transform: translateY(-2px);
-        }
-
-        .btn-secondary {
-            border: 2px solid #1e293b;
-            color: #1e293b;
-            background: transparent;
-        }
-
-        .btn-secondary:hover {
-            background: #1e293b;
-            color: white;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .btn-icon {
-            width: 1.25rem;
-            height: 1.25rem;
-            margin-right: 0.5rem;
-        }
-
-        /* Sections */
-        section {
-            padding: 6rem 2rem;
-        }
-
-        .section-title {
-            font-size: clamp(2.5rem, 6vw, 4rem);
-            font-weight: 300;
-            margin-bottom: 5rem;
-            letter-spacing: -0.025em;
-            text-align: center;
-            color: #1e293b;
-        }
-
-        /* Projects Grid */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-            max-width: 1280px;
-            margin: 0 auto;
-        }
-
-        .project-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 1rem;
-            position: relative;
-            transition: all 0.5s ease;
-            border: 1px solid #f1f5f9;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-        }
-
-        .project-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.1);
-        }
-
-        .project-number {
-            position: absolute;
-            top: 1.5rem;
-            right: 1.5rem;
-            font-size: 4rem;
-            font-weight: 300;
-            color: #f1f5f9;
-            user-select: none;
-            transition: color 0.3s ease;
-        }
-
-        .project-card:hover .project-number {
-            color: #e2e8f0;
-        }
-
-        .project-card h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            margin-bottom: 1rem;
-            color: #1e293b;
-            letter-spacing: -0.025em;
-            position: relative;
-            z-index: 10;
-        }
-
-        .project-card p {
-            margin-bottom: 1.5rem;
-            line-height: 1.6;
-            color: #64748b;
-            position: relative;
-            z-index: 10;
-        }
-
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 1rem;
-            position: relative;
-            z-index: 10;
-        }
-
-        .tech-tag {
-            padding: 0.25rem 0.75rem;
-            background: #f1f5f9;
-            color: #475569;
-            font-size: 0.75rem;
-            font-weight: 500;
-            border-radius: 9999px;
-        }
-
-        .github-link {
-            display: inline-flex;
-            align-items: center;
-            color: #1e293b;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.875rem;
-            transition: color 0.2s ease;
-            position: relative;
-            z-index: 10;
-        }
-
-        .github-link:hover {
-            color: #475569;
-        }
-
-        .github-link svg {
-            width: 1rem;
-            height: 1rem;
-            margin-right: 0.5rem;
-        }
-
-        /* Contact Section */
-        .contact-bg {
-            background: linear-gradient(135deg, #f8fafc 0%, #ffffff 100%);
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            max-width: 1280px;
-            margin: 0 auto;
-        }
-
-        .contact-info h3 {
-            font-size: 2rem;
-            font-weight: 700;
-            margin-bottom: 1.5rem;
-            color: #1e293b;
-        }
-
-        .contact-info p {
-            font-size: 1.125rem;
-            margin-bottom: 2rem;
-            line-height: 1.6;
-            color: #64748b;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-
-        .contact-icon {
-            width: 3rem;
-            height: 3rem;
-            background: #1e293b;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-        }
-
-        .contact-details strong {
-            display: block;
-            font-weight: 700;
-            color: #1e293b;
-            margin-bottom: 0.25rem;
-        }
-
-        .contact-details a {
-            color: #64748b;
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .contact-details a:hover {
-            color: #1e293b;
-        }
-
-        /* Contact Form */
-        .contact-form {
-            background: white;
-            padding: 2rem;
-            border-radius: 1rem;
-            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-            border: 1px solid #f1f5f9;
-        }
-
-        .form-group {
-            margin-bottom: 1.5rem;
-        }
-
-        .form-group input,
-        .form-group textarea {
-            width: 100%;
-            padding: 1rem 0;
-            border: none;
-            border-bottom: 2px solid #e2e8f0;
-            background: transparent;
-            font-size: 1rem;
-            transition: border-color 0.2s ease;
-            color: #1e293b;
-            font-family: inherit;
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus {
-            outline: none;
-            border-bottom-color: #1e293b;
-        }
-
-        .form-group input::placeholder,
-        .form-group textarea::placeholder {
-            color: #94a3b8;
-        }
-
-        .form-group textarea {
-            resize: none;
-        }
-
-        .submit-btn {
-            width: 100%;
-            background: #1e293b;
-            color: white;
-            padding: 1rem 2rem;
-            border: none;
-            font-weight: 500;
-            letter-spacing: 0.05em;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            border-radius: 0.5rem;
-            font-size: 0.875rem;
-            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-        }
-
-        .submit-btn:hover {
-            background: #334155;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-            transform: translateY(-2px);
-        }
-
-        /* Footer */
-        footer {
-            background: #1e293b;
-            color: #94a3b8;
-            text-align: center;
-            padding: 2rem;
-            font-size: 0.875rem;
-        }
-
-        /* Mobile Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .mobile-menu-btn {
-                display: block;
-            }
-
-            .hero-buttons {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn {
-                width: 200px;
-            }
-
-            .contact-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            .projects-grid {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        /* Smooth animations */
-        .fade-in {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-
-        .fade-in.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Selection styling */
-        ::selection {
-            background: #1e293b;
-            color: white;
-        }
-    </style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ela Kütüközü - Portfolio</title>
+  <link rel="icon" href="favicon.ico">
+  <link rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&amp;family=Unbounded:wght@600;800;900&amp;display=swap">
+  <style>
+    /* =========================================================
+       1. Design tokens
+       ========================================================= */
+    :root {
+      --ink: #0d0b33;
+      --blue: #2a2fe0;
+      --lime: #d7ff3f;
+      --pink: #ff4fb8;
+      --mist: #e3e6f2;
+      --silver: #c9cde0;
+      --white: #fff;
+
+      --mustard-light: #ffd966;
+      --mustard: #e3a81c;
+      --mustard-dark: #b97f08;
+
+      --font-display: 'Unbounded', sans-serif;
+      --font-body: 'Space Grotesk', sans-serif;
+
+      --page-pad: clamp(1rem, 4vw, 3.5rem);
+      --section-pad: clamp(3.5rem, 8vw, 6rem);
+      --max-width: 1120px;
+      --radius: 22px;
+      --line: 1.5px solid var(--ink);
+      --chrome: linear-gradient(#fdfdff, #c3c8de 55%, #e9ebf6);
+    }
+
+    /* =========================================================
+       2. Base
+       ========================================================= */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 80px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      line-height: 1.55;
+      color: var(--ink);
+      background: var(--silver);
+      overflow-x: hidden;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: var(--font-display);
+    }
+
+    ul,
+    ol {
+      list-style: none;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--pink);
+      outline-offset: 3px;
+    }
+
+    /* =========================================================
+       3. Reusable pieces
+       ========================================================= */
+    .container {
+      max-width: var(--max-width);
+      margin-inline: auto;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: 1rem;
+      top: -4rem;
+      z-index: 30;
+      padding: .5rem 1rem;
+      background: var(--lime);
+    }
+
+    .skip-link:focus {
+      top: 1rem;
+    }
+
+    .svg-defs {
+      position: absolute;
+      width: 0;
+      height: 0;
+    }
+
+    .button {
+      display: inline-block;
+      padding: .65rem 1.15rem;
+      font: 600 .875rem var(--font-body);
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--chrome);
+      border: var(--line);
+      border-radius: 40px;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      background: var(--lime);
+    }
+
+    .button--wide {
+      width: 100%;
+      padding-block: 1rem;
+    }
+
+    .title {
+      font-size: 1rem;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
+
+    .eyebrow {
+      margin-bottom: .35rem;
+      font-size: .8rem;
+      font-weight: 700;
+      color: var(--blue);
+    }
+
+    .date {
+      font-size: .9rem;
+      font-weight: 700;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .35rem;
+      margin-block: .8rem;
+    }
+
+    .tags li {
+      padding: .05rem .65rem;
+      font-size: .75rem;
+      font-weight: 600;
+      border: 1px solid currentColor;
+      border-radius: 30px;
+    }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.1rem;
+
+    }
+
+    .link {
+      font-size: .9rem;
+      font-weight: 700;
+      text-underline-offset: 5px;
+      text-decoration-thickness: 2px;
+    }
+
+    .link:hover {
+      background: var(--lime);
+      color: var(--ink);
+    }
+
+    /* Project details: always open on larger screens, collapsible on phones */
+    .more p {
+      margin-top: .5rem;
+      font-size: .93rem;
+    }
+
+    .more .links {
+      margin-top: 0;
+    }
+
+    .more summary {
+      display: none;
+    }
+
+    /* =========================================================
+       4. Navigation
+       ========================================================= */
+    .topbar {
+      position: fixed;
+      inset: 12px 12px auto;
+      z-index: 20;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      padding: .5rem .7rem .5rem 1.2rem;
+      background: var(--chrome);
+      border: var(--line);
+      border-radius: 30px;
+      box-shadow: 0 8px 24px rgb(13 11 51 / .25);
+    }
+
+    .topbar__logo {
+      font: 800 .8rem var(--font-display);
+      text-decoration: none;
+    }
+
+    .topbar__toggle {
+      display: none;
+      padding: .4rem 1rem;
+      font: 600 .85rem var(--font-body);
+      color: var(--lime);
+      background: var(--ink);
+      border: 0;
+      border-radius: 30px;
+    }
+
+    .topbar__nav ul {
+      display: flex;
+      gap: .2rem;
+    }
+
+    .topbar__nav a {
+      display: block;
+      padding: .3rem .85rem;
+      font-size: .88rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 30px;
+    }
+
+    .topbar__nav a:hover {
+      background: var(--ink);
+      color: var(--lime);
+    }
+
+    /* =========================================================
+       5. Hero
+       ========================================================= */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: 100vh;
+      min-height: 100svh;
+      padding: 6rem var(--page-pad) 1.5rem;
+      color: var(--white);
+      background-color: var(--blue);
+      background-image:
+        linear-gradient(rgb(255 255 255 / .09) 1px, transparent 1px),
+        linear-gradient(90deg, rgb(255 255 255 / .09) 1px, transparent 1px);
+      background-size: 64px 64px;
+    }
+
+    .orbit {
+      position: absolute;
+      left: 50%;
+      top: 38%;
+      width: min(92vw, 900px);
+      aspect-ratio: 2.6;
+      border: 2px solid var(--lime);
+      border-radius: 50%;
+      translate: -50% -50%;
+      rotate: -13deg;
+    }
+
+    .orbit--alt {
+      border: 1px solid rgb(255 255 255 / .5);
+      rotate: 14deg;
+    }
+
+    /* Static mustard stars */
+    .star {
+      position: absolute;
+      fill: url(#mustard);
+      stroke: var(--ink);
+      stroke-width: 3;
+      overflow: visible;
+    }
+
+    .star--large {
+      width: min(34vw, 340px);
+      right: 9%;
+      top: 13%;
+      fill: none;
+      stroke: var(--white);
+      stroke-width: 2;
+    }
+
+    .star--large use {
+      vector-effect: non-scaling-stroke;
+    }
+
+    .star--small {
+      width: 64px;
+      left: 50%;
+      top: 17%;
+    }
+
+    .stop-light {
+      stop-color: var(--mustard-light);
+    }
+
+    .stop-mid {
+      stop-color: var(--mustard);
+    }
+
+    .stop-dark {
+      stop-color: var(--mustard-dark);
+    }
+
+    .hero__name {
+      position: relative;
+      line-height: 0;
+    }
+
+    .hero__name svg {
+      display: block;
+      width: 100%;
+      max-width: 1400px;
+      max-height: 56vh;
+      margin-inline: auto;
+      overflow: visible;
+    }
+
+    .hero__name text {
+      font: 900 180px var(--font-display);
+      fill: var(--white);
+    }
+
+    .hero__details {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1.1fr 1.6fr auto;
+      gap: 2rem;
+      align-items: end;
+      margin-top: 1.5rem;
+      padding-top: 1.2rem;
+      border-top: 1.5px solid var(--white);
+      font-size: .95rem;
+    }
+
+    .hero__role {
+      font: 600 1.05rem/1.4 var(--font-display);
+      color: var(--lime);
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .5rem;
+      max-width: 330px;
+    }
+
+    /* =========================================================
+       6. Sections
+       ========================================================= */
+    .section {
+      padding: var(--section-pad) var(--page-pad);
+    }
+
+    .section--ink {
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    .section--lime {
+      background: var(--lime);
+    }
+
+    .section--blue {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    .section__head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: .5rem 1rem;
+      margin-bottom: 2.5rem;
+      padding-bottom: .9rem;
+      border-bottom: 2px solid currentColor;
+    }
+
+    .section__head h2 {
+      font-size: clamp(1.9rem, 5.5vw, 3.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      letter-spacing: -.03em;
+    }
+
+    .section__head p {
+      font-weight: 600;
+    }
+
+    /* =========================================================
+       7. Featured projects (album covers)
+       ========================================================= */
+    .albums {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 3.5rem 2.5rem;
+    }
+
+    .cover {
+      position: relative;
+      width: min(100%, 220px);
+      aspect-ratio: 1;
+      margin-bottom: 1.2rem;
+    }
+
+    .cover__sleeve {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      padding: 7px 7px 7px 18px;
+      background: linear-gradient(90deg, #9ca3c4 0 11px, var(--mist) 11px);
+      border: var(--line);
+      border-radius: 7px;
+      box-shadow: 0 10px 18px rgb(13 11 51 / .25);
+    }
+
+    .cover__art {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .cover__disc {
+      position: absolute;
+      inset: 4%;
+      border: var(--line);
+      border-radius: 50%;
+      background:
+        radial-gradient(circle, var(--silver) 0 9%, var(--ink) 9.5% 10%, var(--mist) 10.5% 19%, transparent 19.5%),
+        conic-gradient(var(--mist), #9be8ff, #f6b8ff, var(--mist), #fff6a8, #a9b0d0, var(--mist));
+      transition: translate .5s ease, rotate .7s ease;
+    }
+
+    .album:hover .cover__disc,
+    .album:focus-within .cover__disc {
+      translate: 24% 0;
+      rotate: 120deg;
+    }
+
+    /* Cover artwork colours */
+    .f-blue {
+      fill: var(--blue);
+    }
+
+    .s-blue {
+      stroke: var(--blue);
+    }
+
+    .f-lime {
+      fill: var(--lime);
+    }
+
+    .s-lime {
+      stroke: var(--lime);
+    }
+
+    .f-mist {
+      fill: var(--mist);
+    }
+
+    .s-mist {
+      stroke: var(--mist);
+    }
+
+    .f-ink {
+      fill: var(--ink);
+    }
+
+    .s-ink {
+      stroke: var(--ink);
+    }
+
+    .f-pink {
+      fill: var(--pink);
+    }
+
+    .s-pink {
+      stroke: var(--pink);
+    }
+
+    /* =========================================================
+       8. More projects (tracklist)
+       ========================================================= */
+    .track {
+      display: grid;
+      grid-template-columns: 70px minmax(0, 1fr);
+      gap: 1rem;
+      padding: 1.5rem .5rem;
+      border-bottom: 1px solid rgb(255 255 255 / .25);
+    }
+
+    .track__number {
+      font: 900 1.4rem var(--font-display);
+      color: var(--lime);
+    }
+
+    /* =========================================================
+       9. Experience, education, skills
+       ========================================================= */
+    .tour__stop {
+      display: grid;
+      grid-template-columns: 250px minmax(0, 1fr);
+      gap: .5rem 1.5rem;
+      padding-block: 1.5rem;
+      border-bottom: var(--line);
+    }
+
+    .tour__stop .title {
+      margin-bottom: .4rem;
+    }
+
+    .panels {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .panel {
+      padding: 1.8rem;
+      border: var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(160deg, #f4f5fc, #b7bdd8 60%, #dfe2f1);
+    }
+
+    .panel .title {
+      margin-block: 1.2rem .5rem;
+    }
+
+    .decks {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.2rem;
+    }
+
+    .deck {
+      padding: 1.3rem;
+      background: var(--ink);
+      border-radius: var(--radius);
+    }
+
+    .deck h3 {
+      margin-bottom: 1.3rem;
+      font-size: .85rem;
+    }
+
+    .equaliser {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: .6rem;
+      text-align: center;
+    }
+
+    .meter__stack {
+      display: grid;
+      gap: 5px;
+      margin-bottom: .7rem;
+    }
+
+    .meter__stack i {
+      height: 14px;
+      border-radius: 4px;
+      background: rgb(255 255 255 / .12);
+    }
+
+    .meter__stack i.is-on {
+      background: var(--lime);
+    }
+
+    .meter__stack i.is-on:first-child {
+      background: var(--pink);
+    }
+
+    .meter__label {
+      display: block;
+      font-size: .72rem;
+      font-weight: 600;
+      line-height: 1.25;
+      overflow-wrap: anywhere;
+    }
+
+    /* =========================================================
+       10. Contact and footer
+       ========================================================= */
+    .contact {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3rem;
+    }
+
+    .contact__lead {
+      margin-bottom: 1.2rem;
+      font: 600 1.4rem/1.45 var(--font-display);
+    }
+
+    .contact__mail {
+      display: inline-block;
+      margin-top: 1.5rem;
+      font-size: clamp(1.05rem, 2.4vw, 1.5rem);
+      font-weight: 700;
+      overflow-wrap: anywhere;
+    }
+
+    .form {
+      display: grid;
+      gap: .8rem;
+    }
+
+    .field {
+      width: 100%;
+      padding: .9rem 1.2rem;
+      font: 500 1rem var(--font-body);
+      color: var(--ink);
+      background: #eef0f9;
+      border: var(--line);
+      border-radius: 20px;
+      resize: vertical;
+    }
+
+    .footer {
+      padding: 1.5rem;
+      text-align: center;
+      font-size: .85rem;
+      background: var(--ink);
+      color: var(--white);
+    }
+
+    /* =========================================================
+       11. Responsive
+       ========================================================= */
+    /* Tablet */
+    @media (max-width: 960px) {
+      .albums {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .hero__details,
+      .contact {
+        grid-template-columns: 1fr;
+        gap: 1.2rem;
+      }
+
+      .hero__actions {
+        justify-content: flex-start;
+        max-width: none;
+      }
+
+      .decks {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Collapsed menu */
+    @media (max-width: 760px) {
+      .topbar__toggle {
+        display: block;
+      }
+
+      .topbar__nav {
+        display: none;
+        width: 100%;
+        padding-top: .5rem;
+      }
+
+      .topbar__nav.is-open {
+        display: block;
+      }
+
+      .topbar__nav ul {
+        flex-direction: column;
+      }
+
+      .topbar__nav a {
+        padding-block: .6rem;
+      }
+
+      .star--large {
+        width: 56vw;
+        right: 6%;
+        top: 14%;
+      }
+
+      .star--small {
+        left: 9%;
+        top: 15%;
+        width: 48px;
+      }
+    }
+
+    /* Phone: compact rows instead of large covers */
+    @media (max-width: 640px) {
+      .albums {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .album {
+        display: grid;
+        grid-template-columns: 88px minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+        padding-block: 1.2rem;
+        border-bottom: var(--line);
+      }
+
+      .album:first-child {
+        padding-top: 0;
+      }
+
+      .cover {
+        width: 88px;
+        margin: 0;
+      }
+
+      .cover__disc {
+        display: none;
+      }
+
+      .cover__sleeve {
+        padding: 3px 3px 3px 9px;
+        background: linear-gradient(90deg, #9ca3c4 0 6px, var(--mist) 6px);
+      }
+
+      .title {
+        font-size: .9rem;
+      }
+
+      .more summary {
+        display: inline-block;
+        margin-top: .4rem;
+        padding: .35rem 0;
+        font-size: .85rem;
+        font-weight: 700;
+        cursor: pointer;
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .track {
+        grid-template-columns: 40px minmax(0, 1fr);
+        gap: .6rem;
+        padding-inline: 0;
+      }
+
+      .track__number {
+        font-size: 1rem;
+      }
+
+      .tour__stop,
+      .panels {
+        grid-template-columns: 1fr;
+      }
+    }
+
+
+    /*   Projects and experience surfaces   */
+    .section--projects {
+      background: #eef0fb;
+    }
+
+    .section--experience {
+      background: #eef0fb;
+      border-top: 6px solid var(--lime);
+    }
+
+    .tour__stop {
+      background: var(--white);
+      border: var(--line);
+      border-left: 12px solid var(--lime);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    /*   Skills legend   */
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: .8rem 2rem;
+      margin-bottom: 1.2rem;
+      padding: 1rem 1.3rem;
+      background: var(--ink);
+      border-radius: var(--radius);
+      font-size: .9rem;
+    }
+
+    .legend ul {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem 1.4rem;
+      font-weight: 600;
+    }
+
+    .legend li {
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+    }
+
+    .legend__key {
+      height: 12px;
+      background: repeating-linear-gradient(90deg, var(--lime) 0 8px, transparent 8px 11px);
+    }
+
+    .legend__key--2 {
+      width: 19px;
+    }
+
+    .legend__key--3 {
+      width: 30px;
+    }
+
+    .legend__key--4 {
+      width: 41px;
+    }
+
+    .meter__score {
+      display: block;
+      font-size: .72rem;
+      color: var(--lime);
+    }
+
+
+    /*   Larger navigation   */
+    .topbar {
+      padding: .9rem 1.1rem .9rem 1.7rem;
+      border-radius: 40px;
+    }
+
+    .topbar__logo {
+      font-size: 1.1rem;
+    }
+
+    .topbar__nav a {
+      font-size: 1.05rem;
+      padding: .5rem 1.1rem;
+    }
+
+    .topbar__toggle {
+      font-size: 1rem;
+      padding: .55rem 1.2rem;
+    }
+
+    html {
+      scroll-padding-top: 100px;
+    }
+
+    .hero {
+      padding-top: 7.5rem;
+    }
+
+    @media (max-width: 960px) and (min-width: 761px) {
+      .topbar__nav a {
+        font-size: .95rem;
+        padding-inline: .6rem;
+      }
+    }
+
+    @media (max-width: 400px) {
+      .topbar {
+        padding-left: 1.2rem;
+      }
+
+      .topbar__logo {
+        font-size: .9rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      *,
+      *::before,
+      *::after {
+        transition: none !important;
+      }
+    }
+  </style>
 </head>
+
 <body>
-    <!-- Navigation -->
-    <nav id="navbar">
-        <div class="nav-container">
-            <div class="logo">ELA KÜTÜKÖZÜ</div>
-            <ul class="nav-links">
-                <li><a href="#projects">PROJECTS</a></li>
-                <li><a href="#contact">CONTACT</a></li>
-            </ul>
-            <button class="mobile-menu-btn" onclick="toggleMobileMenu()">☰</button>
-            <div class="mobile-menu" id="mobileMenu">
-                <a href="#projects" onclick="toggleMobileMenu()">PROJECTS</a>
-                <a href="#contact" onclick="toggleMobileMenu()">CONTACT</a>
-            </div>
-        </div>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <!-- ===== Shared SVG shapes and gradients ===== -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false">
+    <defs>
+      <linearGradient id="mustard" x1="0" y1="0" x2="1" y2="1">
+        <stop class="stop-light" offset="0" />
+        <stop class="stop-mid" offset=".5" />
+        <stop class="stop-dark" offset="1" />
+      </linearGradient>
+      <symbol id="star-shape" viewBox="0 0 200 200">
+        <path d="M100 0C106 70 130 94 200 100 130 106 106 130 100 200 94 130 70 106 0 100 70 94 94 70 100 0Z" />
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ===== Navigation ===== -->
+  <header class="topbar">
+    <a class="topbar__logo" href="#main">ELA KÜTÜKÖZÜ</a>
+    <button class="topbar__toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button>
+    <nav class="topbar__nav" id="site-nav" aria-label="Main">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+  </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-container">
-            <div class="hero-text fade-in">
-                <h1>
-                    ELA<br>
-                    <span class="gradient-text">KÜTÜKÖZÜ</span>
-                </h1>
-                <div class="hero-subtitle">COMPUTER ENGINEERING STUDENT</div>
-                <div class="hero-buttons">
-                    <a href="https://linkedin.com/in/ela-kütüközü-606202305" class="btn btn-primary" target="_blank">
-                        <svg class="btn-icon" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-                        </svg>
-                        LINKEDIN
-                    </a>
-                    <a href="https://github.com/eloselos" class="btn btn-secondary" target="_blank">
-                        <svg class="btn-icon" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                        GITHUB
-                    </a>
-                </div>
-            </div>
+  <main id="main">
+    <!-- ===== Hero: the album cover ===== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="orbit" aria-hidden="true"></div>
+      <div class="orbit orbit--alt" aria-hidden="true"></div>
+      <svg class="star star--large" viewBox="0 0 200 200" aria-hidden="true" focusable="false">
+        <use href="#star-shape" />
+      </svg>
+      <h1 class="hero__name" id="hero-title" aria-label="Ela Kütüközü">
+        <svg viewBox="0 0 1000 390" aria-hidden="true" focusable="false">
+          <text x="0" y="160" textLength="430" lengthAdjust="spacingAndGlyphs">ELA</text>
+          <text x="0" y="370" textLength="1000" lengthAdjust="spacingAndGlyphs">KÜTÜKÖZÜ</text>
+        </svg>
+      </h1>
+      <div class="hero__details">
+        <p class="hero__role">Big Data Analytics MSc student @ UC3M<br>Computer Engineer</p>
+        <p>Big Data Analytics master’s student with experience in software development, data analysis, full stack
+          development, database design and game development. Focused on clean, tested code, teamwork and building
+          maintainable systems.</p>
+        <div class="hero__actions">
+          <a class="button" href="#projects">View projects</a>
+          <a class="button" href="https://linkedin.com/in/ela-kütüközü-606202305" target="_blank"
+            rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="button" href="https://github.com/eloselos" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
+      </div>
     </section>
 
-<!-- Projects Section -->
-<section id="projects">
-    <h2 class="section-title fade-in">PROJECTS</h2>
-    <div class="projects-grid">
-
-        <!-- 01 NETAFIM -->
-        <div class="project-card fade-in">
-            <div class="project-number">01</div>
-            <h3>EMPLOYEE TRAINING SYSTEM</h3>
-            <p>
-                Developed and deployed a full-stack employee training web app for NETAFIM Türkiye,
-                featuring a Python backend with PostgreSQL database and an admin panel.
-                Hosted on a Raspberry Pi 5 and served via Lighttpd.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">Raspberry Pi</span>
-                <span class="tech-tag">Lighttpd</span>
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">JavaScript</span>
+    <!-- ===== Featured projects ===== -->
+    <section class="section section--projects" id="projects" aria-labelledby="projects-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="projects-title">Projects</h2>
+          <p>Side A · featured work</p>
+        </header>
+        <div class="albums">
+          <article class="album">
+            <div class="cover" aria-hidden="true">
+              <div class="cover__disc"></div>
+              <div class="cover__sleeve"><svg class="cover__art" focusable="false" aria-hidden="true"
+                  viewBox="0 0 200 200">
+                  <rect class="f-ink" height="200" width="200"></rect>
+                  <path class="s-blue" d="M0 20H200M20 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 40H200M40 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 60H200M60 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 80H200M80 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 100H200M100 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 120H200M120 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 140H200M140 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 160H200M160 0V200" stroke-width="1"></path>
+                  <path class="s-blue" d="M0 180H200M180 0V200" stroke-width="1"></path>
+                  <polyline class="s-lime" fill="none" points="8,160 34,138 52,150 78,104 98,118 122,76 142,92 168,46"
+                    stroke-width="6"></polyline>
+                  <polyline class="s-pink" points="168,46 192,24" stroke-dasharray="7 6" stroke-width="6"></polyline>
+                  <circle class="f-mist" cx="168" cy="46" r="8"></circle>
+                </svg></div>
             </div>
-            <a href="https://www.dropbox.com/scl/fi/ifpu7d363ui7990v0dtgu/22000190_ElaK-t-k-z-_Report.pdf?rlkey=n7ml2l340swf3ka7lg5miosyq&st=32y98c59&dl=0" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                See the mock UI for the platform
-            </a>
+            <div class="album__info">
+              <p class="eyebrow">Featured · 01</p>
+              <h3 class="title">STOCK PRICE PREDICTION WITH PYTORCH</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about STOCK PRICE PREDICTION WITH PYTORCH</span></summary>
+                <p>Developed a financial time-series forecasting model during the AI Innovators Internship Program at
+                  Microsoft Türkiye. Compared LSTM and GRU neural networks using 10 years of historical stock market
+                  data across next-day, 5-day and 30-day forecasting horizons.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>PyTorch</li>
+                  <li>LSTM</li>
+                  <li>GRU</li>
+                  <li>Time Series Forecasting</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+          <article class="album">
+            <div class="cover" aria-hidden="true">
+              <div class="cover__disc"></div>
+              <div class="cover__sleeve"><svg class="cover__art" focusable="false" aria-hidden="true"
+                  viewBox="0 0 200 200">
+                  <rect class="f-lime" height="200" width="200"></rect>
+                  <rect class="f-blue s-ink" height="44" rx="22" stroke-width="3" width="112" x="30" y="34"></rect>
+                  <rect class="f-mist s-ink" height="44" rx="22" stroke-width="3" width="112" x="44" y="60"></rect>
+                  <rect class="f-blue s-ink" height="44" rx="22" stroke-width="3" width="112" x="58" y="86"></rect>
+                  <rect class="f-mist s-ink" height="44" rx="22" stroke-width="3" width="112" x="72" y="112"></rect>
+                  <rect class="f-blue s-ink" height="44" rx="22" stroke-width="3" width="112" x="86" y="138"></rect>
+                </svg></div>
+            </div>
+            <div class="album__info">
+              <p class="eyebrow">Featured · 02</p>
+              <h3 class="title">EMPLOYEE TRAINING PLATFORM – NETAFIM TÜRKİYE</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about EMPLOYEE TRAINING PLATFORM – NETAFIM TÜRKİYE</span>
+                </summary>
+                <p>Developed and deployed an internal full-stack employee training application with a Python backend,
+                  PostgreSQL database, responsive HTML/CSS/JavaScript frontend and admin panel. Hosted on a Raspberry Pi
+                  5 via Lighttpd for company-wide access.</p>
+                <ul class="tags">
+                  <li>Raspberry Pi</li>
+                  <li>Lighttpd</li>
+                  <li>PostgreSQL</li>
+                  <li>Python</li>
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <p class="links">
+                  <a class="link"
+                    href="https://www.dropbox.com/scl/fi/ifpu7d363ui7990v0dtgu/22000190_ElaK-t-k-z-_Report.pdf?rlkey=n7ml2l340swf3ka7lg5miosyq&amp;st=32y98c59&amp;dl=0"
+                    target="_blank" rel="noopener noreferrer">See the mock UI for the platform <span
+                      aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </article>
+          <article class="album">
+            <div class="cover" aria-hidden="true">
+              <div class="cover__disc"></div>
+              <div class="cover__sleeve"><svg class="cover__art" focusable="false" aria-hidden="true"
+                  viewBox="0 0 200 200">
+                  <rect class="f-blue" height="200" width="200"></rect>
+                  <g class="s-mist" fill="none" stroke-width="2">
+                    <circle cx="100" cy="100" r="68"></circle>
+                    <ellipse cx="100" cy="100" rx="16" ry="68"></ellipse>
+                    <ellipse cx="100" cy="100" rx="42" ry="68"></ellipse>
+                    <path d="M32 100H168M42 66H158M42 134H158"></path>
+                  </g>
+                  <ellipse class="s-lime" cx="100" cy="100" fill="none" rx="94" ry="26" stroke-width="5"
+                    transform="rotate(-20 100 100)"></ellipse>
+                  <circle class="f-pink" cx="178" cy="66" r="9"></circle>
+                </svg></div>
+            </div>
+            <div class="album__info">
+              <p class="eyebrow">Featured · 03</p>
+              <h3 class="title">WORLD BANK API WEB DATA ANALYSIS</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about WORLD BANK API WEB DATA ANALYSIS</span></summary>
+                <p>Collaborated on a group project using Python and the World Bank API to retrieve, process and explore
+                  international economic and development indicators.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>World Bank API</li>
+                  <li>Data Analysis</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+          <article class="album">
+            <div class="cover" aria-hidden="true">
+              <div class="cover__disc"></div>
+              <div class="cover__sleeve"><svg class="cover__art" focusable="false" aria-hidden="true"
+                  viewBox="0 0 200 200">
+                  <rect class="f-pink" height="200" width="200"></rect>
+                  <rect class="f-ink" height="34" rx="9" width="18" x="18" y="136"></rect>
+                  <rect class="f-ink" height="72" rx="9" width="18" x="42" y="98"></rect>
+                  <rect class="f-ink" height="128" rx="9" width="18" x="66" y="42"></rect>
+                  <rect class="f-ink" height="112" rx="9" width="18" x="90" y="58"></rect>
+                  <rect class="f-ink" height="84" rx="9" width="18" x="114" y="86"></rect>
+                  <rect class="f-ink" height="54" rx="9" width="18" x="138" y="116"></rect>
+                  <rect class="f-ink" height="32" rx="9" width="18" x="162" y="138"></rect>
+                  <path class="s-mist" d="M14 150C62 148 62 34 96 34S134 140 188 150" fill="none" stroke-width="5">
+                  </path>
+                </svg></div>
+            </div>
+            <div class="album__info">
+              <p class="eyebrow">Featured · 04</p>
+              <h3 class="title">SOCIAL MEDIA USAGE ANALYSIS</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about SOCIAL MEDIA USAGE ANALYSIS</span></summary>
+                <p>Analyzed social media usage patterns among 212 participants across six countries. Compared platform
+                  usage and applied Normal and Gamma distribution fitting, AIC and likelihood ratio tests.</p>
+                <ul class="tags">
+                  <li>Statistical Analysis</li>
+                  <li>Distribution Fitting</li>
+                  <li>AIC</li>
+                  <li>Likelihood Ratio Tests</li>
+                </ul>
+              </details>
+            </div>
+          </article>
+          <article class="album">
+            <div class="cover" aria-hidden="true">
+              <div class="cover__disc"></div>
+              <div class="cover__sleeve"><svg class="cover__art" focusable="false" aria-hidden="true"
+                  viewBox="0 0 200 200">
+                  <rect class="f-mist" height="200" width="200"></rect>
+                  <circle class="f-blue" cx="100" cy="100" r="88"></circle>
+                  <circle class="f-lime" cx="100" cy="100" r="68"></circle>
+                  <circle class="f-ink" cx="100" cy="100" r="48"></circle>
+                  <circle class="f-pink" cx="100" cy="100" r="28"></circle>
+                  <circle class="f-mist" cx="100" cy="100" r="9"></circle>
+                  <path class="s-ink" d="M100 100L184 52" stroke-linecap="round" stroke-width="7"></path>
+                </svg></div>
+            </div>
+            <div class="album__info">
+              <p class="eyebrow">Featured · 05</p>
+              <h3 class="title">GAME TRENDS TRACKER</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about GAME TRENDS TRACKER</span></summary>
+                <p>Built a Python tool using the SteamSpy API to analyze top-performing games by tracking concurrent
+                  users, pricing, genre and ownership. Processed data with Pandas and exported CSV files for trend
+                  analysis.</p>
+                <ul class="tags">
+                  <li>Python</li>
+                  <li>SteamSpy API</li>
+                  <li>Pandas</li>
+                </ul>
+                <p class="links">
+                  <a class="link" href="https://github.com/eloselos/steam_data_mining" target="_blank"
+                    rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </article>
+          <article class="album">
+            <div class="cover" aria-hidden="true">
+              <div class="cover__disc"></div>
+              <div class="cover__sleeve"><svg class="cover__art" focusable="false" aria-hidden="true"
+                  viewBox="0 0 200 200">
+                  <rect class="f-ink" height="200" width="200"></rect>
+                  <circle class="f-mist" cx="146" cy="52" r="26"></circle>
+                  <circle class="f-ink" cx="135" cy="45" r="24"></circle>
+                  <path class="f-blue" d="M0 200V140L45 105l45 35 45-35 65 48v47Z"></path>
+                  <path class="s-pink" d="M0 141L45 105l45 36 45-36 65 48" fill="none" stroke-width="10"></path>
+                  <circle class="f-lime" cx="28" cy="38" r="3"></circle>
+                  <circle class="f-lime" cx="72" cy="66" r="4"></circle>
+                  <circle class="f-lime" cx="96" cy="28" r="2"></circle>
+                  <circle class="f-lime" cx="44" cy="82" r="2"></circle>
+                  <circle class="f-lime" cx="178" cy="104" r="3"></circle>
+                  <circle class="f-lime" cx="116" cy="78" r="3"></circle>
+                  <circle class="f-lime" cx="66" cy="164" r="5"></circle>
+                  <circle class="f-lime" cx="136" cy="164" r="5"></circle>
+                </svg></div>
+            </div>
+            <div class="album__info">
+              <p class="eyebrow">Featured · 06</p>
+              <h3 class="title">NEMO</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about NEMO</span></summary>
+                <p>Developed an indie RPG with life simulation elements in Unity (C#), following the story of a couple
+                  in a Christmas market through narrative interactions.</p>
+                <ul class="tags">
+                  <li>Unity</li>
+                  <li>C#</li>
+                  <li>Game Design</li>
+                </ul>
+                <p class="links">
+                  <a class="link"
+                    href="https://www.dropbox.com/scl/fi/ssi28c499u4entkaaapa5/Screen-Recording-2026-01-13-at-12.26.37.mov?dl=0"
+                    target="_blank" rel="noopener noreferrer">Watch Game Snippet <span aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </article>
         </div>
-
-        <!-- 02 FISHING SIMULATOR -->
-        <div class="project-card fade-in">
-            <div class="project-number">02</div>
-            <h3>FISHING SIMULATOR</h3>
-            <p>Designed user interaction systems and developed game mechanics in a collaborative game development project.</p>
-            <div class="tech-tags">
-                <span class="tech-tag">Unity</span>
-                <span class="tech-tag">C#</span>
-                <span class="tech-tag">Game Systems</span>
-                <span class="tech-tag">In Progress</span>
-            </div>
-            <a href="https://instagram.com/fugelabs" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                Visit Official Page of the Game
-            </a>
-        </div>
-
-        <!-- 03 OTANTIKSEN -->
-        <div class="project-card fade-in">
-            <div class="project-number">03</div>
-            <h3>OTANTIKSEN</h3>
-            <p>
-                Developed a multi-language client website featuring a Q&A chatbot,
-                Calendly-based booking system, and real-time blogging via Blogger integration.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">JavaScript</span>
-            </div>
-            <a href="https://otantiksen.com" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                Visit Website
-            </a>
-        </div>
-
-        <!-- 04 NEMO -->
-        <div class="project-card fade-in">
-            <div class="project-number">04</div>
-            <h3>NEMO</h3>
-            <p>Story-driven RPG with a Christmas market setting, focusing on narrative interactions and atmosphere.</p>
-            <div class="tech-tags">
-                <span class="tech-tag">Unity</span>
-                <span class="tech-tag">C#</span>
-                <span class="tech-tag">Game Design</span>
-            </div>
-            <a href="https://www.dropbox.com/scl/fi/ssi28c499u4entkaaapa5/Screen-Recording-2026-01-13-at-12.26.37.mov?dl=0" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                Watch Game Snippet
-            </a>
-        </div>
-
-        <!-- 05 BOOK PLATFORM -->
-        <div class="project-card fade-in">
-            <div class="project-number">05</div>
-            <h3>BOOK PLATFORM</h3>
-            <p>
-                Designed and managed database systems for a university second-hand book
-                sales and exchange platform.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">PostgreSQL</span>
-                <span class="tech-tag">Database Management</span>
-            </div>
-            <a href="https://github.com/eloselos/university-second-hand-book-sales-and-exchange-platform" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                View on GitHub
-            </a>
-        </div>
-
-        <!-- 06 BREAKUP HEALING APP -->
-        <div class="project-card fade-in">
-            <div class="project-number">06</div>
-            <h3>BREAKUP HEALING MOBILE APPLICATION (ONGOING)</h3>
-            <p>
-                Mobile application designed as a digital healing journey, applying e-commerce-style
-                user flows such as progress tracking, structured content delivery, and personalization.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">React Native</span>
-                <span class="tech-tag">Mobile App Development</span>
-                <span class="tech-tag">UX Design</span>
-            </div>
-        </div>
-
-        <!-- 07 STUDYCARDS -->
-        <div class="project-card fade-in">
-            <div class="project-number">07</div>
-            <h3>STUDYCARDS</h3>
-            <p>
-                Interactive flashcard web app supporting deck creation,
-                card flipping animations, modals, and local storage.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">HTML</span>
-                <span class="tech-tag">CSS</span>
-                <span class="tech-tag">JavaScript</span>
-            </div>
-            <a href="https://eloselos.github.io/study-cards/" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                Visit Website
-            </a>
-            <a href="https://github.com/eloselos/study-cards" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                View on GitHub
-            </a>
-        </div>
-
-        <!-- 08 GAME TRENDS TRACKER -->
-        <div class="project-card fade-in">
-            <div class="project-number">08</div>
-            <h3>GAME TRENDS TRACKER</h3>
-            <p>
-                Analyzed top Steam games using the SteamSpy API and Pandas,
-                exporting trends to CSV for market analysis.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">Python</span>
-                <span class="tech-tag">SteamSpy API</span>
-                <span class="tech-tag">Pandas</span>
-            </div>
-            <a href="https://github.com/eloselos/steam_data_mining" class="github-link" target="_blank">
-                <svg fill="currentColor" viewBox="0 0 24 24">
-                    <path d="M10 6L8.59 7.41 13.17 12l-4.58 4.59L10 18l6-6z"/>
-                </svg>
-                View on GitHub
-            </a>
-        </div>
-
-        <!-- 10 E-COMMERCE SYSTEM -->
-        <div class="project-card fade-in">
-            <div class="project-number">9</div>
-            <h3>E-COMMERCE SYSTEM</h3>
-            <p>
-                Designed a complete database schema for managing customers,
-                orders, and payment processing with full CRUD operations.
-            </p>
-            <div class="tech-tags">
-                <span class="tech-tag">Oracle SQL</span>
-                <span class="tech-tag">Database Design</span>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-
-
-    <!-- Contact Section -->
-    <section id="contact" class="contact-bg">
-        <h2 class="section-title fade-in">CONTACT</h2>
-        <div class="contact-content">
-            <div class="contact-info fade-in">
-                <h3>LET'S WORK TOGETHER</h3>
-                <p>I'm always interested in new opportunities and exciting projects. Whether you have a question or just want to discuss technology, feel free to reach out.</p>
-                <div class="contact-item">
-                    <div class="contact-icon">
-                        <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
-                        </svg>
-                    </div>
-                    <div class="contact-details">
-                        <strong>EMAIL</strong>
-                        <a href="mailto:kutukozuela@gmail.com">kutukozuela@gmail.com</a>
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-form fade-in">
-                <form action="https://formspree.io/f/xrbkdadr" method="POST" class="contact-form fade-in">
-    <div class="form-group">
-        <input type="text" name="name" placeholder="YOUR NAME" required>
-    </div>
-    <div class="form-group">
-        <input type="email" name="email" placeholder="YOUR EMAIL" required>
-    </div>
-    <div class="form-group">
-        <input type="text" name="subject" placeholder="SUBJECT">
-    </div>
-    <div class="form-group">
-        <textarea rows="5" name="message" placeholder="YOUR MESSAGE" required></textarea>
-    </div>
-    <button type="submit" class="submit-btn">SEND MESSAGE</button>
-</form>
-
-            </div>
-        </div>
+      </div>
     </section>
 
-    <!-- Footer -->
-    <footer>
-        <p>© 2024 ELA KÜTÜKÖZÜ</p>
-    </footer>
+    <!-- ===== More projects ===== -->
+    <section class="section section--ink" id="more" aria-labelledby="more-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="more-title">More Projects</h2>
+          <p>Side B · six more projects</p>
+        </header>
+        <ol class="tracks" start="7">
+          <li class="track">
+            <span class="track__number" aria-hidden="true">07</span>
+            <div>
+              <h3 class="title">UNIVERSITY SECOND-HAND BOOK PLATFORM</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about UNIVERSITY SECOND-HAND BOOK PLATFORM</span></summary>
+                <p>Designed and managed database systems for a university second-hand book sales and exchange platform.
+                </p>
+                <ul class="tags">
+                  <li>PostgreSQL</li>
+                  <li>Database Management</li>
+                </ul>
+                <p class="links">
+                  <a class="link"
+                    href="https://github.com/eloselos/university-second-hand-book-sales-and-exchange-platform"
+                    target="_blank" rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </li>
+          <li class="track">
+            <span class="track__number" aria-hidden="true">08</span>
+            <div>
+              <h3 class="title">FISHING SIMULATOR</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about FISHING SIMULATOR</span></summary>
+                <p>Developed and tested C# features, user interaction systems and game mechanics in Unity, collaborating
+                  with the development team at FugeVet.</p>
+                <ul class="tags">
+                  <li>Unity</li>
+                  <li>C#</li>
+                  <li>Game Systems</li>
+                </ul>
+                <p class="links">
+                  <a class="link" href="https://instagram.com/fugelabs" target="_blank" rel="noopener noreferrer">Visit
+                    Official Page of the Game <span aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </li>
+          <li class="track">
+            <span class="track__number" aria-hidden="true">09</span>
+            <div>
+              <h3 class="title">OTANTIKSEN</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about OTANTIKSEN</span></summary>
+                <p>Developed a multi-language client website featuring a Q&amp;A chatbot, Calendly-based booking system,
+                  and real-time blogging via Blogger integration.</p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <p class="links">
+                  <a class="link" href="https://otantiksen.com" target="_blank" rel="noopener noreferrer">Visit Website
+                    <span aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </li>
+          <li class="track">
+            <span class="track__number" aria-hidden="true">10</span>
+            <div>
+              <h3 class="title">E-COMMERCE SYSTEM</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about E-COMMERCE SYSTEM</span></summary>
+                <p>Designed a complete database schema for managing customers, orders, and payment processing with full
+                  CRUD operations.</p>
+                <ul class="tags">
+                  <li>Oracle SQL</li>
+                  <li>Database Design</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="track">
+            <span class="track__number" aria-hidden="true">11</span>
+            <div>
+              <h3 class="title">BREAKUP HEALING MOBILE APPLICATION (ONGOING)</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about BREAKUP HEALING MOBILE APPLICATION (ONGOING)</span>
+                </summary>
+                <p>Mobile application designed as a digital healing journey, applying e-commerce-style user flows such
+                  as progress tracking, structured content delivery, and personalization.</p>
+                <ul class="tags">
+                  <li>React Native</li>
+                  <li>Mobile App Development</li>
+                  <li>UX Design</li>
+                </ul>
+              </details>
+            </div>
+          </li>
+          <li class="track">
+            <span class="track__number" aria-hidden="true">12</span>
+            <div>
+              <h3 class="title">STUDYCARDS</h3>
+              <details class="more" open>
+                <summary>Details<span class="sr-only"> about STUDYCARDS</span></summary>
+                <p>Interactive flashcard web app supporting deck creation, card flipping animations, modals, and local
+                  storage.</p>
+                <ul class="tags">
+                  <li>HTML</li>
+                  <li>CSS</li>
+                  <li>JavaScript</li>
+                </ul>
+                <p class="links">
+                  <a class="link" href="https://eloselos.github.io/study-cards/" target="_blank"
+                    rel="noopener noreferrer">Visit Website <span aria-hidden="true">↗</span></a>
+                  <a class="link" href="https://github.com/eloselos/study-cards" target="_blank"
+                    rel="noopener noreferrer">View on GitHub <span aria-hidden="true">↗</span></a>
+                </p>
+              </details>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-    <script>
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
+    <!-- ===== Experience ===== -->
+    <section class="section section--experience" id="experience" aria-labelledby="experience-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="experience-title">Experience</h2>
+          
+        </header>
+        <ol class="tour">
+          <li class="tour__stop">
+            <p class="date">July 2026 – August 2026 · Remote</p>
+            <div>
+              <h3 class="title">AI Innovators Internship Program – Microsoft Türkiye</h3>
+              <p>Completed the program led by Barbaros Günay, CSA Manager of Microsoft Türkiye. Developed a Python and
+                PyTorch stock price prediction model comparing LSTM and GRU networks on 10 years of historical financial
+                data across multiple forecasting horizons.</p>
+            </div>
+          </li>
+          <li class="tour__stop">
+            <p class="date">July 2025 – September 2025</p>
+            <div>
+              <h3 class="title">Software Development Intern – Netafim Türkiye</h3>
+              <p>Developed and deployed an internal full-stack training application using Python, PostgreSQL and
+                responsive HTML/CSS/JavaScript. Managed hosting on Raspberry Pi 5 via Lighttpd.</p>
+            </div>
+          </li>
+          <li class="tour__stop">
+            <p class="date">January 2025 – August 2025</p>
+            <div>
+              <h3 class="title">Software Developer – FugeVet</h3>
+              <p>Wrote and tested C# and Unity code for various fishing simulator features and collaborated with the
+                development team.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
 
-        // Navigation scroll effect
-        window.addEventListener('scroll', function() {
-            const navbar = document.getElementById('navbar');
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+    <!-- ===== Education ===== -->
+    <section class="section" id="education" aria-labelledby="education-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="education-title">Education</h2>
+        
+        </header>
+        <div class="panels">
+          <article class="panel">
+            <p class="date">September 2026 – Present</p>
+            <h3 class="title">Universidad Carlos III de Madrid</h3>
+            <p>Master of Science in Big Data Analytics</p>
+          </article>
+          <article class="panel">
+            <p class="date">September 2022 – July 2026</p>
+            <h3 class="title">Eastern Mediterranean University</h3>
+            <p>Bachelor of Science in Computer Engineering<br />Member of Software &amp; AI Development Club, 2023–2026
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        // Mobile menu toggle
-        function toggleMobileMenu() {
-            const mobileMenu = document.getElementById('mobileMenu');
-            mobileMenu.classList.toggle('active');
-        }
+    <!-- ===== Skills ===== -->
+    <section class="section section--blue" id="skills" aria-labelledby="skills-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="skills-title">Skills</h2>
+          <p>Levels, out of five</p>
+        </header>
+        <div class="legend">
+          <p><strong>How to read:</strong> each column is one skill. Lit blocks show my self rating out of 5.</p>
+          <ul>
+            <li><span class="legend__key legend__key--2" aria-hidden="true"></span>2/5 Basics</li>
+            <li><span class="legend__key legend__key--3" aria-hidden="true"></span>3/5 Working knowledge</li>
+            <li><span class="legend__key legend__key--4" aria-hidden="true"></span>4/5 My strongest</li>
+          </ul>
+        </div>
+        <div class="decks">
+          <article class="deck">
+            <h3>Programming &amp; Data</h3>
+            <ul class="equaliser">
+              <li class="meter" role="img" aria-label="Python: 4 out of 5">
+                <span class="meter__stack"><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">Python</span>
+              </li>
+              <li class="meter" role="img" aria-label="R: 3 out of 5">
+                <span class="meter__stack"><i></i><i></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">R</span>
+              </li>
+              <li class="meter" role="img" aria-label="C#: 3 out of 5">
+                <span class="meter__stack"><i></i><i></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">C#</span>
+              </li>
+              <li class="meter" role="img" aria-label="JavaScript: 4 out of 5">
+                <span class="meter__stack"><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">JavaScript</span>
+              </li>
+            </ul>
+          </article>
+          <article class="deck">
+            <h3>Web &amp; Mobile</h3>
+            <ul class="equaliser">
+              <li class="meter" role="img" aria-label="HTML / CSS: 4 out of 5">
+                <span class="meter__stack"><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">HTML / CSS</span>
+              </li>
+              <li class="meter" role="img" aria-label="Node.js: 3 out of 5">
+                <span class="meter__stack"><i></i><i></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">Node.js</span>
+              </li>
+              <li class="meter" role="img" aria-label="React: 2 out of 5">
+                <span class="meter__stack"><i></i><i></i><i></i><i class="is-on"></i><i class="is-on"></i></span>
+                <span class="meter__label">React</span>
+              </li>
+              <li class="meter" role="img" aria-label="React Native: 2 out of 5">
+                <span class="meter__stack"><i></i><i></i><i></i><i class="is-on"></i><i class="is-on"></i></span>
+                <span class="meter__label">React Native</span>
+              </li>
+            </ul>
+          </article>
+          <article class="deck">
+            <h3>Databases &amp; Tools</h3>
+            <ul class="equaliser">
+              <li class="meter" role="img" aria-label="Oracle SQL: 4 out of 5">
+                <span class="meter__stack"><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">Oracle SQL</span>
+              </li>
+              <li class="meter" role="img" aria-label="PostgreSQL: 4 out of 5">
+                <span class="meter__stack"><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">PostgreSQL</span>
+              </li>
+              <li class="meter" role="img" aria-label="Unity: 4 out of 5">
+                <span class="meter__stack"><i></i><i class="is-on"></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">Unity</span>
+              </li>
+              <li class="meter" role="img" aria-label="Raspberry Pi: 3 out of 5">
+                <span class="meter__stack"><i></i><i></i><i class="is-on"></i><i class="is-on"></i><i
+                    class="is-on"></i></span>
+                <span class="meter__label">Raspberry Pi</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
 
-        // Fade in animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
+    <!-- ===== Contact ===== -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container">
+        <header class="section__head">
+          <h2 id="contact-title">Contact</h2>
+        </header>
+        <div class="contact">
+          <div>
+            <p class="contact__lead">Let's work together.</p>
+            <p>I&#x27;m always interested in new opportunities and exciting projects. Whether you have a question or
+              just want to discuss technology, feel free to reach out.</p>
+          </div>
+          <form class="form" action="https://formspree.io/f/xrbkdadr" method="POST">
+            <label class="sr-only" for="name">Your name</label>
+            <input class="field" id="name" name="name" type="text" placeholder="Your name" autocomplete="name" required>
+            <label class="sr-only" for="email">Your email</label>
+            <input class="field" id="email" name="email" type="email" placeholder="Your email" autocomplete="email"
+              required>
+            <label class="sr-only" for="subject">Subject</label>
+            <input class="field" id="subject" name="subject" type="text" placeholder="Subject">
+            <label class="sr-only" for="message">Your message</label>
+            <textarea class="field" id="message" name="message" rows="5" placeholder="Your message" required></textarea>
+            <button class="button button--wide" type="submit">Send message ↗</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
 
-        const observer = new IntersectionObserver(function(entries) {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
 
-        // Observe all fade-in elements
-        document.querySelectorAll('.fade-in').forEach(el => {
-            observer.observe(el);
-        });
 
-      
-        // Initialize first fade-in element
-        setTimeout(() => {
-            document.querySelector('.hero .fade-in').classList.add('visible');
-        }, 300);
-    </script>
+  <footer class="footer">
+    <p>© 2026 Ela Kütüközü</p>
+  </footer>
+
+  <script>
+    //   Mobile menu 
+    const toggle = document.querySelector('.topbar__toggle');
+    const nav = document.querySelector('.topbar__nav');
+
+    function setMenu(open) {
+      nav.classList.toggle('is-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+    }
+
+    toggle.addEventListener('click', () => setMenu(!nav.classList.contains('is-open')));
+    nav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenu(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') setMenu(false);
+    });
+
+    //   Project details: collapsed on phones open elsewhere  
+    const phone = window.matchMedia('(max-width: 640px)');
+
+    function syncDetails() {
+      document.querySelectorAll('.more').forEach((item) => {
+        item.open = !phone.matches;
+      });
+    }
+
+    phone.addEventListener('change', syncDetails);
+    syncDetails();
+
+  </script>
 </body>
+
 </html>
